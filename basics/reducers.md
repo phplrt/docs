@@ -104,7 +104,7 @@ List : <T_DIGIT>+ ;               // $children = [Token, Token, ...]
 ```pp3
 Number : <T_DIGIT> ;              // $children = Token
 Choice : Number() | Name() ;      // $children = whatever matched
-Maybe  : Number()? ;              // $children = the Number, or nothing
+Maybe  : Number()? ;              // $children = the Number, or [] when absent
 ```
 
 Which of the two it is depends on the kind of rule, not on the input.
@@ -130,14 +130,14 @@ Pair -> { return $children; /* an array */ }  // still flattened
 Pair -> { return new PairNode($children); }   // stays one value ✔
 ```
 
-Because a rule can match one thing or a list depending on the input, reducers
-often start with a check:
+A sequence gets an array even when only one of its parts matched, so a
+reducer folding a list often starts with a check:
 
 ```pp3
 Expression -> {
     // Just one operand: nothing to fold
-    if (!\is_array($children)) {
-        return $children;
+    if (\count($children) === 1) {
+        return $children[0];
     }
 
     // ...
@@ -293,10 +293,6 @@ Then build them in the grammar:
 %pragma root Expression
 
 Expression -> {
-    if (!\is_array($children)) {
-        return $children;
-    }
-
     $node = \array_shift($children);
 
     // Fold left: 1 + 2 - 3  =>  ((1 + 2) - 3)
@@ -382,6 +378,8 @@ This means:
 - a reducer cannot influence parsing. It cannot look ahead, change what is
   matched next, or fail the parse to force a different alternative. If a
   decision depends on the input, express it in the grammar - that is what
+  the grammar is for.
+
 ## In Generated Code
 
 When you [generate a parser](/docs/basics/compiler), reducers become real

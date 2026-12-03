@@ -23,7 +23,7 @@ usually ends up in `composer.json`:
 {
     "scripts": {
         "grammar:check": "phplrt check resources/grammar.pp3",
-        "grammar:build": "phplrt compile resources/grammar.pp3 src/Parser/LanguageParser.php --class LanguageParser --namespace \"App\\\\Parser\""
+        "grammar:build": "phplrt compile resources/grammar.pp3 src/Parser/LanguageParser.php --class LanguageParser --namespace \"App\\Parser\""
     }
 }
 ```

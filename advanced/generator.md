@@ -127,7 +127,7 @@ $result->parser->grammar;    // list<RuleInterface> - the rules, by id
 $result->parser->initial;    // where parsing starts
 $result->parser->reducers;   // array<int, ReducerInterface>
 $result->parser->constants;  // ['Sum' => 0, ...] - named rules
-$result->parser->lookahead;
+$result->parser->startPrediction;
 $result->parser->kept;
 ```
 
@@ -153,8 +153,12 @@ if ($result->lexer->lexers !== []) {
 ## Adjusting The PHP Output Instead
 
 If you only want to change how the *PHP* looks, you do not need a generator
-of your own. `PhpOutputGenerator` renders [Twig](https://twig.symfony.com/)
-templates from the compiler's `resources/php/` directory, and they are split
-per fragment - the file layout, the parser body, the grammar table, the
-reducer methods, the lexer and its states - so a change is usually confined
-to one small template.
+of your own. What the PHP output lets you change - the class and namespace
+names, imports, the target PHP version, `readonly`, `abstract` or `final` - is
+set on the `GeneratedOutput` that `generate()` returns, see
+[Compiling a Grammar](/docs/basics/compiler). The templates behind it are
+internal to the compiler and not meant to be replaced.
+
+Behaviour rather than looks - a method of your own, a different entry point -
+belongs in a hand-written class extending the generated one, see
+[Best Practices](/docs/basics/best-practice).

@@ -123,7 +123,8 @@ $result->parser->constants;
 It does not change what parsing returns: a marked rule and a plain one produce
 exactly the same tree.
 
-> The `#` marker was removed in `.pp3`.
+> `.pp3` keeps the `#` marker with the same meaning - see
+> [Kept Rules](/docs/basics/grammar#kept-rules).
 
 ## Reducers
 

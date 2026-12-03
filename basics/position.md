@@ -75,11 +75,11 @@ the source from its beginning. A source is readable in any order and any
 number of times, so nothing about it changes:
 
 ```php
-echo $source->read(0, 5); // '2 + 2'
+echo $source->read(0, 5); // 'first'
 
 $factory->createFromOffset($source, 20);
 
-echo $source->read(0, 5); // '2 + 2' again
+echo $source->read(0, 5); // 'first' again
 ```
 
 A pipe and a socket are read this way as well: everything such a source has

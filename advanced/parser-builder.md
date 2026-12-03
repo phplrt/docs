@@ -151,9 +151,10 @@ Rule Expression = Missing refers to the rule named "Missing",
 which has not been defined
 ```
 
-Names are for building only. Once the parser is compiled, rules are numbers -
-except for the ones with a reducer, whose names survive so the generated
-methods can be called after them.
+Once the parser is compiled, rules are numbers. A named rule that survives the
+optimization keeps its name as a constant of the result, and one marked with
+`setEntrypoint()` is guaranteed to survive - it is what a `#` rule is in a
+`.pp3` grammar.
 
 ## Reducers
 
@@ -186,8 +187,10 @@ passing a closure) only runs in memory.
 
 ## Where To Start
 
-By default the grammar starts at the first rule added. Say otherwise with
-`setInitialRule()`:
+By default the grammar starts at the first rule added. Rules passed to
+`addConcatenation()` and the like are added before the rule that contains
+them, so the first rule added is usually a leaf - a token reference - rather
+than the top of the grammar. Say where to start with `setInitialRule()`:
 
 ```php
 $grammar->setInitialRule($expression);
@@ -203,8 +206,9 @@ you ship it:
 
 - **references are resolved** - every `RuleReference` is replaced by the rule
   it names;
-- **unreachable rules are dropped** - a rule nothing refers to is not
-  compiled, and does not have to be correct;
+- **unreachable rules are dropped** - a rule that cannot be reached from the
+  initial rule or an entry point is not compiled, and does not have to be
+  correct;
 - **token references are checked** - a rule pointing at a token the lexer does
   not have is an error, and so is one pointing at a token it skips;
 - **adjacency has something to compare** - `addAdjacency()` needs a statement
@@ -289,7 +293,7 @@ $result->grammar;    // list<RuleInterface>
 $result->initial;    // int
 $result->reducers;   // array<int, ReducerInterface>
 $result->constants;  // ['Sum' => 0, 'Number' => 1]
-$result->lookahead;  // what the analysis found out
+$result->startPrediction; // what the analysis found out
 
 $parser = $result->toParser($compiledLexer->toLexer());
 ```

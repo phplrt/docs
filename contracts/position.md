@@ -106,6 +106,11 @@ so no member can be added to either interface in a minor version.
 
 ## 3. Interfaces
 
+The interfaces are shown with the properties they require. The code declares
+those properties with `@property-read` tags instead of property hooks, since
+the packages support PHP versions prior to 8.4, so an implementation declares
+them as ordinary public properties.
+
 ### 3.1 `Phplrt\Contracts\Position\PositionInterface`
 
 ```php
@@ -133,14 +138,14 @@ interface PositionInterface
      *
      * @var int<1, max>
      */
-    public const int MIN_LINE = 1;
+    public const MIN_LINE = 1;
 
     /**
      * The minimal column number a position is allowed to have.
      *
      * @var int<1, max>
      */
-    public const int MIN_COLUMN = 1;
+    public const MIN_COLUMN = 1;
 
     /**
      * The number of the source line the position points at.

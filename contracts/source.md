@@ -132,6 +132,11 @@ so no member can be added to any of these interfaces in a minor version.
 
 ## 3. Interfaces
 
+The interfaces are shown with the properties they require. The code declares
+those properties with `@property-read` tags instead of property hooks, since
+the packages support PHP versions prior to 8.4, so an implementation declares
+them as ordinary public properties.
+
 ### 3.1 `Phplrt\Contracts\Source\ReadableInterface`
 
 ```php

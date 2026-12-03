@@ -78,22 +78,26 @@ use it even when the input never touched the disk.
 
 ## Catching By Stage
 
-The contracts give you one interface per stage, which is usually the right
-granularity:
+The lexer is a part of the parser, so whatever `parse()` fails with is a
+parser exception - a failure of the source or of the lexer arrives wrapped,
+with the original one as `getPrevious()`. The stage is told by the class:
 
 ```php
-use Phplrt\Contracts\Lexer\Exception\LexerExceptionInterface;
 use Phplrt\Contracts\Parser\Exception\ParserExceptionInterface;
-use Phplrt\Contracts\Source\Exception\SourceExceptionInterface;
+use Phplrt\Parser\Exception\LexicalErrorException;
+use Phplrt\Parser\Exception\ParserSourceException;
+use Phplrt\Parser\Exception\UnexpectedTokenException;
 
 try {
     $parser->parse($source);
-} catch (SourceExceptionInterface $e) {
+} catch (ParserSourceException $e) {
     // The source could not be read at all
-} catch (LexerExceptionInterface $e) {
+} catch (LexicalErrorException $e) {
     // The text could not be turned into tokens
-} catch (ParserExceptionInterface $e) {
+} catch (UnexpectedTokenException $e) {
     // The tokens did not match the grammar
+} catch (ParserExceptionInterface $e) {
+    // Anything else the parser failed with
 }
 ```
 
@@ -186,8 +190,8 @@ $printed->error->source;
 $printed->error->interval;
 ```
 
-An empty message hides the whole header, and an empty class prints the
-severity alone:
+An empty message leaves the header without the text after it, and an empty
+class leaves the severity without the name in brackets:
 
 ```php
 echo $printer->print($e)->withClass('');

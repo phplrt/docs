@@ -12,7 +12,7 @@ That is the whole runtime API:
 
 ```php
 $parser->parse($source);   // returns your result, or throws on a syntax error
-$parser->analyze($source); // reports what it made of the source, never throws
+$parser->analyze($source); // reports a syntax error instead of throwing it
 ```
 
 ```php
@@ -262,8 +262,9 @@ the fragment yours describes, it may be a line someone is still typing, or you
 may want to report what is wrong rather than stop at it.
 
 `analyze()` reads as far as the grammar goes and reports what it made of the
-source. Nothing about the source makes it throw - how far it got is the class
-of the result:
+source. No syntax error makes it throw - how far it got is the class of the
+result. A source that cannot be read or split into tokens still throws, the
+same exceptions `parse()` would:
 
 ```php
 use Phplrt\Parser\Analysis\Result\FailureResult;

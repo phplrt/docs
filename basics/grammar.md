@@ -477,6 +477,17 @@ Unary   : "+" <T_NUMBER> ;              // the very same token
 Escaping is only ever needed for the delimiter itself - `\"` inside quotes,
 `\/` inside slashes.
 
+An inline token joins the lexer where its rule is read, after the tokens
+declared above it, and the first token that matches wins - see
+[Order Matters](/docs/advanced/lexer-builder#order-matters). So a `"true"`
+written below `%token T_NAME [a-z]++` is never read: `T_NAME` takes the text
+first. A keyword that a broader token would swallow is declared as a token of
+its own, above the broader one.
+
+An inline token is not merged with a declared token that reads the same text.
+`"("` next to `%token T_LP \(` is an error - refer to `<T_LP>` or `::T_LP::`
+instead.
+
 Handy for one-off punctuation; for anything that appears more than twice,
 declare a real token so the error messages can name it.
 

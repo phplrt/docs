@@ -125,6 +125,11 @@ no member can be added to any of these interfaces in a minor version.
 
 ## 3. Interfaces
 
+The interfaces are shown with the properties they require. The code declares
+those properties with `@property-read` tags instead of property hooks, since
+the packages support PHP versions prior to 8.4, so an implementation declares
+them as ordinary public properties.
+
 ### 3.1 `Phplrt\Contracts\Lexer\LexerInterface`
 
 ```php
@@ -189,7 +194,7 @@ interface TokenInterface extends \Stringable
      *
      * @var int<0, max>
      */
-    public const int MIN_OFFSET = 0;
+    public const MIN_OFFSET = 0;
 
     /**
      * The identifier of the token type, by which the kinds of the tokens are

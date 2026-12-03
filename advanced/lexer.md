@@ -108,8 +108,9 @@ see is not built in the first place.
 
 ## Unrecognized Input
 
-The lexer never fails on text it does not recognize. It emits a token on the
-`Unknown` channel instead and carries on:
+A built lexer does not stop at text it does not recognize. The builder ends
+its pattern with a catch-all that reads everything up to the next whitespace
+as one token on the `Unknown` channel, and the lexer carries on:
 
 ```php
 $builder = new LexerBuilder();
@@ -130,6 +131,11 @@ foreach ($lexer->lex(StringSource::createFromString('12 @ 34')) as $token) {
 // end of input
 ```
 
+The catch-all does not read whitespace, so whitespace that no token matches
+still fails with an `UnrecognizedTokenException` - which is why a grammar
+usually skips it. A lexer whose pattern has no catch-all fails the same way on
+anything it does not recognize.
+
 This is deliberate: a lexer that stops at the first strange character can
 only report one problem, while an editor or a linter usually wants to see
 the whole file. The parser is the one that decides an unknown token is an
@@ -137,13 +143,17 @@ error, and it does so with a message pointing at the exact spot.
 
 ## System Tokens
 
-Two tokens are produced by the lexer rather than declared, and they use
-negative identifiers so they can never collide with yours:
+Two tokens are not declared by you, and the end of input uses a negative
+identifier so it can never collide with yours:
 
-| Token             | Identifier | Channel      |
-|-------------------|------------|--------------|
-| `EndOfInputToken` | `-1`       | `EndOfInput` |
-| `UnknownToken`    | `-2`       | `Unknown`    |
+| Token                 | Identifier                       | Channel      |
+|-----------------------|----------------------------------|--------------|
+| `EndOfInputToken`     | `-1`                             | `EndOfInput` |
+| The catch-all token   | the one after the declared ones  | `Unknown`    |
+
+The catch-all token has no name. `UnknownToken`, with the identifier `-2`, is
+not a part of the stream: it is the token an `UnrecognizedTokenException`
+carries for the text that could not be read.
 
 ## What's Next?
 

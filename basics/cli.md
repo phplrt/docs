@@ -110,31 +110,34 @@ php vendor/bin/phplrt check resources/grammar.pp3 -v
 [OK] grammar is valid
 
  Reducers:  2
- Lookahead: 4 / 1
+ Lookahead: 5 / 1
  Kept:      2
+ Inlined:   1
  Channels:  2
  Subgroups: 0
  PCRE:      100 bytes
 
  Rules:
    Loaded: 7
-   After:  5
+   After:  6
 
  Tokens:
    Loaded: 3
    After:  4
 ```
 
-| Line        | What it counts                                                        |
-|-------------|-----------------------------------------------------------------------|
-| `Reducers`  | Rules that build a result - the ones written with `-> { ... }`        |
-| `Lookahead` | Entries in the lookahead table / rules it cannot cover (more / less)  |
-| `Kept`      | Rules that need tracing at runtime (less is better)                   |
-| `Channels`  | Tokens sitting on a channel other than the default one                |
-| `Subgroups` | Tokens whose pattern captures a subgroup (less is better)             |
-| `PCRE`      | Size of the single regular expression the lexer became                |
-| `Rules`     | Rule nodes built from the grammar, and what is left once folded away  |
-| `Tokens`    | Tokens declared, and tokens compiled                                  |
+| Line          | What it counts                                                                              |
+|---------------|---------------------------------------------------------------------------------------------|
+| `Reducers`    | Rules that build a result - the ones written with `-> { ... }`                              |
+| `Lookahead`   | Entries in the lookahead table / rules it cannot cover (more / less)                        |
+| `Kept`        | Rules that need tracing at runtime (less is better)                                         |
+| `Inlined`     | Optional elements and negative predicates read in place (more is better)                    |
+| `Channels`    | Tokens sitting on a channel other than the default one                                      |
+| `Subgroups`   | Tokens whose pattern captures a subgroup (less is better)                                   |
+| `PCRE`        | Size of the single regular expression the lexer became                                      |
+| `Rules`       | Rule nodes built from the grammar, and what is left once folded away                        |
+| `Entrypoints` | Rules marked with `#`, which the analysis may be started at - shown only when there are any |
+| `Tokens`      | Tokens declared, and tokens compiled                                                        |
 
 Two of those lines are worth reading every time.
 
@@ -177,7 +180,7 @@ would rather not keep the table above at hand:
 
 ```
  // Lookahead table / non-optimizable rules size (more / less is better)
- Lookahead: 4 / 1
+ Lookahead: 5 / 1
 
  // List of rules that requires tracing (less is better)
  Kept:      2

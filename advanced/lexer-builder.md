@@ -218,9 +218,9 @@ $result->channels; // [2 => 'Hidden', ...]
 $lexer = $result->toLexer();
 ```
 
-Building is not free - it validates every pattern, drops unreachable tokens
-and merges everything into one big regular expression. Do it once and keep
-the lexer around, or better still,
+Building is not free - it drops the states no token enters, validates every
+pattern and merges everything into one big regular expression. Do it once and
+keep the lexer around, or better still,
 [generate the code](/docs/basics/compiler) and skip building entirely.
 
 ## How The Pattern Is Built
