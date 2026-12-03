@@ -105,8 +105,9 @@ A package implementing these interfaces provides the virtual package
 composer require phplrt/parser-contracts-implementation
 ```
 
-`phplrt/parser` provides it, and every parser the compiler generates extends
-`Phplrt\Parser\Parser`.
+`phplrt/parser` provides it, and every parser the compiler generates
+implements `ParserInterface`, delegating to a `Phplrt\Parser\Parser` it keeps
+in a protected `$parser` property.
 
 Note that `analyze()`, which the phplrt parser also has, is deliberately not
 part of this specification: it is a diagnostic tool rather than part of what

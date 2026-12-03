@@ -389,14 +389,28 @@ name does:
 ```
 
 A kept rule survives the compilation as it is written, its identifier becomes a
-constant of the generated parser, and the analysis may be started at it:
+constant of the generated parser, and the analysis may be started at it. The
+generated class exposes `parse()` alone, so starting elsewhere goes through the
+runtime parser it keeps in `$this->parser`:
 
 ```php
-$parser->parse(StringSource::createFromString('Generic<T>'));
+use Phplrt\Contracts\Source\ReadableInterface;
 
-$union = $parser->withInitial(TypeParser::UnionType);
-$union->parse(StringSource::createFromString('int|string')); // ok
-$union->parse(StringSource::createFromString('Generic<T>')); // error
+final readonly class TypeParser extends CompiledTypeParser
+{
+    public function parseUnion(ReadableInterface $source): mixed
+    {
+        return $this->parser->withInitial(self::UnionType)->parse($source);
+    }
+}
+```
+
+```php
+$parser = new TypeParser();
+
+$parser->parse(StringSource::createFromString('Generic<T>'));      // ok
+$parser->parseUnion(StringSource::createFromString('int|string')); // ok
+$parser->parseUnion(StringSource::createFromString('Generic<T>')); // error
 ```
 
 > Marking a rule costs the optimizations the compiler would have applied to it,

@@ -230,8 +230,14 @@ $parser->withInitial(Parser::RuleName)
 ```
 
 The rule has to be marked with `#` in the grammar, which is what puts its
-identifier on the parser as a constant - see
+identifier on the generated parser as a constant - see
 [Kept Rules](/docs/basics/grammar#kept-rules).
+
+`withInitial()` and `analyze()` belong to `Phplrt\Parser\Parser`, which is what
+`Compiler::getParser()` returns. A generated class only implements
+[`ParserInterface`](/docs/contracts/parser) and keeps that parser in a
+protected `$parser` property, so a subclass is what reaches them - see
+[Best Practices](/docs/basics/best-practice).
 
 The parser is left as it was (has been cloned), so one grammar serves several 
 entry points at once.

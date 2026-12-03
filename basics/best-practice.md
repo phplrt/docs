@@ -253,7 +253,6 @@ use Phplrt\Contracts\Source\ReadableInterface;
 use Phplrt\Parser\Analysis\Mode;
 use Phplrt\Parser\Analysis\Result\FailureResult;
 use Phplrt\Parser\Analysis\Result\SuccessfulResult;
-use Phplrt\Parser\Parser;
 
 /**
  * @template-extends CompiledJsonParser<JsonValue>
@@ -267,8 +266,6 @@ final readonly class JsonParser extends CompiledJsonParser
         ReadableInterface $source,
         Mode $mode = Mode::Tolerant,
     ): SuccessfulResult|FailureResult {
-        \assert($this->parser instanceof Parser);
-
         return $this->parser->analyze($source, $mode);
     }
 }
@@ -282,9 +279,10 @@ if ($result instanceof SuccessfulResult) {
 }
 ```
 
-The property is typed by the contract rather than by the runtime, which is
-why the assertion is there: `ParserInterface` promises `parse()` alone.
-`$this->lexer` reads the same way, for a token stream without a parse.
+The class itself promises `parse()` alone, but its `$parser` property is typed
+by the runtime, `Phplrt\Parser\Parser`, so everything it has - `analyze()`,
+`withInitial()` - is one call away. `$this->lexer` reads the same way, for a
+token stream without a parse.
 
 ## Widen The Input If You Want To
 
